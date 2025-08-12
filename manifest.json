@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Student Buddy - LeetCode Assistant",
+  "version": "1.0.0",
+  "description": "AI-powered assistant to help students solve LeetCode problems with hints and guidance",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://leetcode.com/*",
+    "*://www.leetcode.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://leetcode.com/problems/*",
+        "*://www.leetcode.com/problems/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Student Buddy"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["sidebar.html", "sidebar.js", "sidebar.css"],
+      "matches": ["*://leetcode.com/*", "*://www.leetcode.com/*"]
+    }
+  ]
+}
